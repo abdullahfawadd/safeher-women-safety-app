@@ -1,0 +1,17 @@
+{
+  "name": "woman-safety-backend",
+  "version": "1.0.0",
+  "description": "Mock Express backend for Woman Safety App",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^9.0.1"
+  },
+  "author": "Woman Safety Dev Team"
+}

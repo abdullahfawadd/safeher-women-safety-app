@@ -1,0 +1,597 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 6%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 6%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 346 77% 62%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 346 77% 62%;
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-secondary/30;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/70;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================ */
+/* LEAFLET MAP STYLES - CRITICAL FIX */
+/* ============================================ */
+
+.leaflet-container {
+  background: hsl(222.2 84% 4.9%) !important;
+  font-family: inherit;
+  z-index: 1;
+}
+
+.leaflet-control-zoom a {
+  background: hsl(222.2 84% 6%) !important;
+  color: hsl(210 40% 98%) !important;
+  border-color: hsl(217.2 32.6% 17.5%) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: hsl(217.2 32.6% 17.5%) !important;
+}
+
+.leaflet-control-attribution {
+  background: hsl(222.2 84% 6% / 0.9) !important;
+  color: hsl(215 20.2% 65.1%) !important;
+  font-size: 10px;
+}
+
+.leaflet-control-attribution a {
+  color: hsl(346 77% 62%) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: hsl(222.2 84% 6%) !important;
+  color: hsl(210 40% 98%) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.3) !important;
+}
+
+.leaflet-popup-tip {
+  background: hsl(222.2 84% 6%) !important;
+}
+
+.leaflet-popup-close-button {
+  color: hsl(215 20.2% 65.1%) !important;
+}
+
+/* Custom marker styles */
+.custom-marker {
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+}
+
+/* ============================================ */
+/* 3D RING ANIMATIONS - SAMSUNG GALAXY INSPIRED */
+/* ============================================ */
+
+.ring-3d-container {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.ring-3d {
+  transform-style: preserve-3d;
+  animation: ring-float 4s ease-in-out infinite;
+}
+
+@keyframes ring-float {
+  0%, 100% {
+    transform: rotateX(15deg) rotateY(0deg) translateY(0px);
+  }
+  25% {
+    transform: rotateX(20deg) rotateY(5deg) translateY(-5px);
+  }
+  50% {
+    transform: rotateX(15deg) rotateY(0deg) translateY(-10px);
+  }
+  75% {
+    transform: rotateX(10deg) rotateY(-5deg) translateY(-5px);
+  }
+}
+
+.ring-3d-active {
+  animation: ring-pulse-3d 0.6s ease-in-out infinite;
+}
+
+@keyframes ring-pulse-3d {
+  0%, 100% {
+    transform: rotateX(15deg) scale(1);
+    filter: drop-shadow(0 0 20px rgba(239, 68, 68, 0.6));
+  }
+  50% {
+    transform: rotateX(15deg) scale(1.05);
+    filter: drop-shadow(0 0 40px rgba(239, 68, 68, 0.9));
+  }
+}
+
+.ring-inner-glow {
+  animation: inner-glow 2s ease-in-out infinite;
+}
+
+@keyframes inner-glow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.ring-gem-pulse {
+  animation: gem-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes gem-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px currentColor);
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px currentColor);
+    transform: scale(1.1);
+  }
+}
+
+/* ============================================ */
+/* GLASSMORPHISM & MODERN UI */
+/* ============================================ */
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-card-hover {
+  transition: all 0.3s ease;
+}
+
+.glass-card-hover:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* ============================================ */
+/* GRADIENT TEXT & BACKGROUNDS */
+/* ============================================ */
+
+.gradient-text {
+  background: linear-gradient(135deg, #f5576c 0%, #764ba2 50%, #667eea 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #f5af19 0%, #f12711 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border {
+  position: relative;
+  background: hsl(222.2 84% 6%);
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, #f5576c, #764ba2, #667eea);
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ============================================ */
+/* PANIC BUTTON ANIMATIONS */
+/* ============================================ */
+
+.panic-pulse {
+  animation: panic-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes panic-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 
+      0 0 0 0 rgba(239, 68, 68, 0.7),
+      0 0 60px rgba(239, 68, 68, 0.3);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.02);
+    box-shadow: 
+      0 0 0 20px rgba(239, 68, 68, 0),
+      0 0 80px rgba(239, 68, 68, 0.5);
+  }
+}
+
+.panic-active {
+  animation: panic-active 0.3s ease-in-out infinite;
+}
+
+@keyframes panic-active {
+  0%, 100% {
+    transform: scale(0.98);
+    filter: brightness(1.2);
+  }
+  50% {
+    transform: scale(1);
+    filter: brightness(1.4);
+  }
+}
+
+/* ============================================ */
+/* RING GLOW EFFECT */
+/* ============================================ */
+
+.ring-glow {
+  animation: ring-glow 2s ease-in-out infinite;
+}
+
+@keyframes ring-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 15px rgba(245, 87, 108, 0.5)) 
+            drop-shadow(0 0 30px rgba(118, 75, 162, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 30px rgba(245, 87, 108, 0.8)) 
+            drop-shadow(0 0 60px rgba(118, 75, 162, 0.5));
+  }
+}
+
+/* ============================================ */
+/* SHIMMER & LOADING EFFECTS */
+/* ============================================ */
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--secondary)) 0%,
+    hsl(var(--muted)) 50%,
+    hsl(var(--secondary)) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(217.2 32.6% 17.5%) 0%,
+    hsl(217.2 32.6% 22%) 50%,
+    hsl(217.2 32.6% 17.5%) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ============================================ */
+/* TOAST ANIMATIONS */
+/* ============================================ */
+
+.toast-enter {
+  animation: toast-enter 0.4s cubic-bezier(0.21, 1.02, 0.73, 1);
+}
+
+@keyframes toast-enter {
+  from {
+    transform: translateX(100%) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.toast-exit {
+  animation: toast-exit 0.3s ease-in forwards;
+}
+
+@keyframes toast-exit {
+  from {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* ============================================ */
+/* CARD HOVER EFFECTS */
+/* ============================================ */
+
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================ */
+/* STATUS INDICATORS */
+/* ============================================ */
+
+.status-online {
+  position: relative;
+}
+
+.status-online::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: inherit;
+  animation: status-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes status-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* ============================================ */
+/* AURORA BACKGROUND */
+/* ============================================ */
+
+.aurora-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.aurora-bg::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(245, 87, 108, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(118, 75, 162, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
+  animation: aurora 15s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes aurora {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  100% {
+    transform: rotate(10deg) scale(1.1);
+  }
+}
+
+/* ============================================ */
+/* NEON EFFECTS */
+/* ============================================ */
+
+.neon-pink {
+  box-shadow: 
+    0 0 5px #f5576c,
+    0 0 10px #f5576c,
+    0 0 20px #f5576c,
+    0 0 40px #f5576c;
+}
+
+.neon-green {
+  box-shadow: 
+    0 0 5px #22c55e,
+    0 0 10px #22c55e,
+    0 0 20px #22c55e;
+}
+
+/* ============================================ */
+/* METRIC CARD ANIMATIONS */
+/* ============================================ */
+
+.metric-card {
+  transition: all 0.3s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+}
+
+.metric-card:hover .metric-value {
+  transform: scale(1.05);
+}
+
+.metric-value {
+  transition: transform 0.3s ease;
+}
+
+/* ============================================ */
+/* DANGER ZONE GRADIENT */
+/* ============================================ */
+
+.danger-zone {
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.3) 0%, transparent 70%);
+}
+
+/* ============================================ */
+/* WAVE ANIMATION */
+/* ============================================ */
+
+.wave {
+  animation: wave 2.5s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ============================================ */
+/* ROTATING RING */
+/* ============================================ */
+
+.rotate-slow {
+  animation: rotate-slow 20s linear infinite;
+}
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================ */
+/* TITANIUM RING EFFECTS */
+/* ============================================ */
+
+.titanium-ring {
+  background: linear-gradient(
+    145deg,
+    #2a2a2a 0%,
+    #4a4a4a 25%,
+    #1a1a1a 50%,
+    #3a3a3a 75%,
+    #2a2a2a 100%
+  );
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.1),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+    0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.titanium-gold {
+  background: linear-gradient(
+    145deg,
+    #d4af37 0%,
+    #ffd700 25%,
+    #b8860b 50%,
+    #daa520 75%,
+    #d4af37 100%
+  );
+}
+
+.titanium-silver {
+  background: linear-gradient(
+    145deg,
+    #c0c0c0 0%,
+    #e8e8e8 25%,
+    #a0a0a0 50%,
+    #d0d0d0 75%,
+    #c0c0c0 100%
+  );
+}
